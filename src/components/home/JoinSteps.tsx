@@ -29,7 +29,7 @@ const JoinSteps = ({ showCompareLink = true }: { showCompareLink?: boolean }) =>
       </ol>
       <div className="ia-actions">
         {forms.map((f) => (
-          <a key={f.url} href={f.url} lang={f.lang} target="_blank" rel="noopener noreferrer" className="ia-btn ia-btn--lime">
+          <a key={f.url} href={f.url} lang={f.lang} target="_blank" rel="noopener noreferrer" className="ia-btn ia-btn--lime notranslate">
             {f.label}
           </a>
         ))}

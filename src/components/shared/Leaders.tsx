@@ -8,7 +8,7 @@ const People = ({ people }: { people: Leader[] }) => (
       <li key={p.name}>
         <img src={p.photo} width={320} height={400} loading="lazy" alt={p.name} />
         <div>
-          <h4>{p.name}</h4>
+          <h4 className="notranslate">{p.name}</h4>
           <p className="ia-meta">
             {p.role}, {p.country}
           </p>
@@ -55,7 +55,7 @@ const Leaders = () => (
                   <details key={c.name}>
                     <summary>
                       <strong>{c.country}</strong>
-                      <span>{c.name}</span>
+                      <span className="notranslate">{c.name}</span>
                     </summary>
                     <p className="ia-meta">
                       {c.organisation}. Speaks {c.languages}.

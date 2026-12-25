@@ -17,7 +17,7 @@
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--ia-ink);
-  text-align: left;
+  text-align: start;
 }
 .ia h1, .ia h2, .ia h3 { font-family: var(--ia-display); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
 .ia h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3rem); max-width: 28ch; }
@@ -54,13 +54,25 @@
 
 /* Header */
 .ia-header { position: sticky; top: 0; z-index: 1000; background: #fff; border-bottom: 1px solid var(--ia-rule); }
-.ia-header__row { display: flex; align-items: center; justify-content: space-between; min-height: 84px; }
+.ia-header__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.75rem; min-height: 84px; }
 .ia .ia-header__logo img { height: 66px; width: auto; }
+.ia-header__logo { flex-shrink: 0; }
+.ia .ia-header__logo img { max-width: none; }
 .ia-nav { display: flex; align-items: center; gap: 1.9rem; }
+@media (min-width: 961px) { .ia-nav { order: 1; margin-inline-start: auto; } .ia .ia-lang { order: 2; margin-inline-start: 0; } }
+@media (min-width: 961px) and (max-width: 1180px) { .ia-nav { gap: 1.2rem; } }
 .ia-nav a { font-weight: 600; text-decoration: none; }
 .ia-nav a:not(.ia-btn) { padding: 0.5rem 0; color: var(--ia-ink); border-bottom: 3px solid transparent; }
 .ia-nav a:not(.ia-btn):hover, .ia-nav a.active:not(.ia-btn) { border-color: var(--ia-lime); }
 .ia-header__toggle { display: none; padding: 0.6rem 1rem; border: 2px solid var(--ia-deep); border-radius: 4px; background: none; font: inherit; font-weight: 650; color: var(--ia-deep); cursor: pointer; }
+
+/* Language picker */
+.ia-lang { position: relative; display: flex; align-items: center; margin-inline-start: auto; color: var(--ia-deep); }
+.ia-lang svg { position: absolute; inset-inline-start: 0.6rem; pointer-events: none; }
+.ia-lang select { max-width: 11rem; padding: 0.55rem 0.6rem; padding-inline-start: 2.25rem; border: 2px solid var(--ia-rule); border-radius: 4px; background: #fff; font: inherit; font-weight: 600; line-height: 1.3; color: var(--ia-ink); cursor: pointer; }
+.ia-lang select:hover { border-color: var(--ia-leaf); }
+.ia .ia-lang p { position: absolute; top: calc(100% + 0.5rem); inset-inline-end: 0; width: 17rem; padding: 0.75rem 1rem; background: var(--ia-ink); color: #fff; font-size: 0.95rem; line-height: 1.4; }
+html.translated-rtl .ia h1, html:is(:lang(am), :lang(ar)) .ia :is(h1, h2, h3) { line-height: 1.3; letter-spacing: 0; }
 
 /* Hero: the photo stays uncovered; the text sits on a stitched sack label, after the logo's dashed border */
 .ia .ia-hero__photo { width: 100%; height: clamp(300px, 58vh, 640px); object-fit: cover; object-position: 50% 20%; }
@@ -256,7 +268,10 @@
   .ia-values, .ia .ia-steps, .ia .ia-work__list { gap: 1.5rem; }
   .ia-map__result ul { columns: 1; }
   .ia-news__item { grid-template-columns: 96px 1fr; gap: 1rem; }
-  .ia-header__row { min-height: 72px; }
+  .ia-header__row { min-height: 72px; gap: 0.6rem; }
+  .ia-lang { min-width: 0; }
+  .ia-lang select { width: 100%; max-width: 8.75rem; }
+  .ia-header__toggle { flex-shrink: 0; padding-inline: 0.8rem; }
   .ia .ia-header__logo img { height: 54px; }
 }
 @media (prefers-reduced-motion: reduce) { .ia * { transition: none !important; } }

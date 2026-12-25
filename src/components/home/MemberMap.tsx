@@ -125,7 +125,7 @@ const MemberMap = ({ searchable = false }: { searchable?: boolean }) => {
               {orgs.length === 0 && (
                 <p>Try a shorter word, or choose a country instead.</p>
               )}
-              <ul>
+              <ul className="notranslate">
                 {visible.map((m) => (
                   <li key={m.id}>
                     <strong>{m.name}</strong>

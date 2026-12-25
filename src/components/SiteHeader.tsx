@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import LanguagePicker from "./LanguagePicker";
 import logo from "../assets/Black_Day.png";
 
 const links = [
@@ -35,6 +36,7 @@ const SiteHeader = () => {
         <Link to="/" className="ia-header__logo">
           <img src={logo} width={1080} height={687} alt="INOFO Africa, home" />
         </Link>
+        <LanguagePicker />
         <button
           type="button"
           className="ia-header__toggle"

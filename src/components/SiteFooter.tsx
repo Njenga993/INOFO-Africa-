@@ -19,13 +19,17 @@ const SiteFooter = () => (
         <Link to="/resources">Resources</Link>
         <Link to="/contact">Contact</Link>
       </nav>
-      <address>
+      <address className="notranslate">
         <a href="mailto:info@inofoafrica.org" target="_blank" rel="noopener noreferrer">info@inofoafrica.org</a>
         <span>334-20116, Gilgil, Kenya</span>
       </address>
     </div>
     <div className="ia-wrap ia-footer__base">
       <span>&copy; {new Date().getFullYear()} INOFO Africa. All rights reserved.</span>
+      <span>
+        Translations are automatic, by{" "}
+        <a href="https://gtranslate.com" target="_blank" rel="noopener noreferrer">GTranslate</a>
+      </span>
       <span>
         Built by <a href="https://njenga993.github.io/kspace/" target="_blank" rel="noopener noreferrer">K-SPACE</a>
       </span>
