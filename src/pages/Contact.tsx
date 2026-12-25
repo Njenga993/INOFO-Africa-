@@ -1,43 +1,31 @@
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
-import {
-  FaLeaf,
-  FaHandshake,
-  FaEnvelope,
-  FaDonate,
-  FaFacebook,
-  FaTwitter,
-  FaLinkedin,
-  FaInstagram,
-  FaYoutube,
-  FaGlobeAfrica,
-} from "react-icons/fa";
-import { useRef, useMemo } from "react";
-//import Newsletter from "../components/Newsletter";
+import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
-import "../styles/Contact.css";
-import heroImg from "../assets/sunrise-harvest-a-glimpse-into-rural-life-4775877.jpg";
-import journeyImg from "../assets/joyful-harvest-in-the-fields-101239609.jpg";
+import PageIntro from "../components/shared/PageIntro";
+import heroImg from "../assets/pages/contact.webp";
+import visit from "../assets/pages/farm-visit.webp";
+
+const contacts = [
+  { title: "General enquiries", text: "Questions about our work, events and impact.", email: "info@inofoafrica.org", reply: "2 to 3 business days" },
+  { title: "Membership", text: "How to join, or progress on an application.", email: "membership@inofoafrica.org", reply: "3 to 5 business days" },
+  { title: "Partnerships", text: "Working together on sustainable agriculture projects.", email: "partnerships@inofoafrica.org", reply: "1 to 2 business days" },
+  { title: "Media", text: "Interviews, photos and press questions.", email: "media@inofoafrica.org", reply: "24 to 48 hours" },
+];
+
+const gifts = [
+  { amount: "$25", text: "provides indigenous seeds for one farmer" },
+  { amount: "$50", text: "helps fund an agroecology training workshop" },
+  { amount: "$100", text: "supports the organic certification process" },
+];
+
+const socials = [
+  { name: "Facebook", url: "https://facebook.com/inofoafrica" },
+  { name: "X (Twitter)", url: "https://twitter.com/inofoafrica" },
+  { name: "LinkedIn", url: "https://linkedin.com/company/inofoafrica" },
+  { name: "Instagram", url: "https://instagram.com/inofoafrica" },
+  { name: "YouTube", url: "https://youtube.com/@inofoafrica" },
+];
 
 const ContactSection = () => {
-  const containerRef = useRef<HTMLElement | null>(null);
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
-    },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.6, ease: "easeOut" },
-    },
-  };
 
   // --- SEO CONFIGURATION ---
 
@@ -78,11 +66,9 @@ const ContactSection = () => {
     {
       "@type": "ContactPoint",
       contactType: "customer service",
-      telephone: "+254-700-000000",
       email: "info@inofoafrica.org",
       areaServed: "Africa",
       availableLanguage: ["English", "French", "Portuguese", "Swahili"],
-      contactOption: "TollFree",
     },
     {
       "@type": "ContactPoint",
@@ -148,10 +134,9 @@ const ContactSection = () => {
       ],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "P.O. Box 12345",
-        addressLocality: "Nairobi",
-        addressRegion: "Nairobi County",
-        postalCode: "00100",
+        streetAddress: "P.O. Box 334",
+        addressLocality: "Gilgil",
+        postalCode: "20116",
         addressCountry: "KE",
       },
     },
@@ -172,20 +157,16 @@ const ContactSection = () => {
     name: "INOFO Africa",
     description: "Continental network of organic farmer organizations in Africa",
     url: "https://www.inofoafrica.org",
-    telephone: "+254-700-000000",
     email: "info@inofoafrica.org",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "P.O. Box 12345",
-      addressLocality: "Nairobi",
-      addressRegion: "Nairobi County",
-      postalCode: "00100",
+      streetAddress: "P.O. Box 334",
+      addressLocality: "Gilgil",
+      postalCode: "20116",
       addressCountry: "KE",
     },
-    geo: { "@type": "GeoCoordinates", latitude: "-1.2921", longitude: "36.8219" },
     openingHours: "Mo-Fr 08:00-17:00",
     priceRange: "Free services for member farmers",
-    hasMap: "https://maps.google.com/?q=Nairobi,Kenya",
     areaServed: [
       { "@type": "Country", name: "Kenya" },
       { "@type": "Country", name: "Ghana" },
@@ -195,16 +176,6 @@ const ContactSection = () => {
     ],
   };
 
-  const socialMediaLinks = useMemo(
-    () => [
-      { icon: <FaFacebook />, name: "Facebook", className: "facebook", url: "https://facebook.com/inofoafrica" },
-      { icon: <FaTwitter />, name: "Twitter", className: "twitter", url: "https://twitter.com/inofoafrica" },
-      { icon: <FaLinkedin />, name: "LinkedIn", className: "linkedin", url: "https://linkedin.com/company/inofoafrica" },
-      { icon: <FaInstagram />, name: "Instagram", className: "instagram", url: "https://instagram.com/inofoafrica" },
-      { icon: <FaYoutube />, name: "YouTube", className: "youtube", url: "https://youtube.com/@inofoafrica" },
-    ],
-    []
-  );
 
   return (
     <>
@@ -233,248 +204,76 @@ const ContactSection = () => {
 
       <script type="application/ld+json">{JSON.stringify(localBusinessSchema)}</script>
 
-      <motion.main
-        className="contact-africa"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-        ref={containerRef}
-        itemScope
-        itemType="https://schema.org/ContactPage"
-      >
-        {/* Hero Section */}
-        <motion.header
-          className="hero-header"
-          style={{ backgroundImage: `url(${heroImg})` }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          itemProp="primaryImageOfPage"
-          itemScope
-          itemType="https://schema.org/ImageObject"
-        >
-          <div className="hero-overlay">
-            <motion.h1
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              itemProp="headline"
-            >
-              Contact INOFO Africa
-            </motion.h1>
-            <motion.p
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="hero-subtitle"
-              itemProp="description"
-            >
-              Connect with Africa's leading network of organic farmer organizations
-            </motion.p>
-          </div>
-          <meta itemProp="url" content={heroImg} />
-          <meta itemProp="caption" content="Contact INOFO Africa - Supporting Organic Farmers Across Africa" />
-        </motion.header>
+      <main className="ia">
+        <PageIntro
+          title="Talk to us"
+          text="Write to the right team and you will get a faster answer."
+          photo={heroImg}
+          alt="Three people in conversation at a conference"
+        />
 
-        {/* Contact Info Section — form removed, info-only */}
-        <motion.section
-          className="contact-section"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          itemScope
-          itemType="https://schema.org/ContactPoint"
-        >
-          <motion.div className="contact-intro" variants={itemVariants}>
-            <h2>
-              <span className="title-gradient">Get in Touch With Us</span>
-            </h2>
-            <p className="lead">
-              We're here to support organic farmer organizations across Africa.
-              Reach out for partnerships, membership, or general questions —
-              whichever fits, use the details below.
-            </p>
-          </motion.div>
+        <section className="ia-section">
+          <ul className="ia-wrap ia-contacts">
+            {contacts.map((c) => (
+              <li key={c.title}>
+                <h2>{c.title}</h2>
+                <p>{c.text}</p>
+                <a href={`mailto:${c.email}`}>{c.email}</a>
+                <p className="ia-meta">Usual reply time: {c.reply}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-          <motion.div
-            className="contact-info-grid"
-            variants={containerVariants}
-            itemScope
-            itemType="https://schema.org/ContactPoint"
-          >
-            <motion.div className="info-card" variants={itemVariants} itemProp="contactPoint">
-              <div className="info-icon">
-                <FaLeaf />
-              </div>
-              <h3 itemProp="contactType">Partnership Inquiries</h3>
-              <p itemProp="description">
-                Explore collaboration opportunities with African organic farmer
-                organizations for sustainable agriculture projects.
-              </p>
-              <a href="mailto:partnerships@inofoafrica.org" className="info-link" itemProp="email">
-                partnerships@inofoafrica.org
+        <section id="donate" className="ia-partner">
+          <img src={visit} width={1000} height={750} loading="lazy" alt="Two women smiling outside a thatched house, one holding a basket" />
+          <div className="ia-partner__text">
+            <div>
+              <h2>Support Africa’s organic farmers</h2>
+              <dl className="ia-gifts">
+                {gifts.map((g) => (
+                  <div key={g.amount}>
+                    <dt>{g.amount}</dt>
+                    <dd>{g.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a href="mailto:info@inofoafrica.org?subject=Donation" className="ia-btn ia-btn--dark">
+                Email us to donate
               </a>
-              <meta itemProp="availableLanguage" content="English, French" />
-              <meta itemProp="areaServed" content="Africa" />
-            </motion.div>
-
-            <motion.div className="info-card" variants={itemVariants} itemProp="contactPoint">
-              <div className="info-icon">
-                <FaHandshake />
-              </div>
-              <h3 itemProp="contactType">Membership Questions</h3>
-              <p itemProp="description">
-                Learn how to join our continental network of organic farmer
-                organizations and access member benefits.
-              </p>
-              <a href="mailto:membership@inofoafrica.org" className="info-link" itemProp="email">
-                membership@inofoafrica.org
-              </a>
-              <meta itemProp="availableLanguage" content="English, French, Portuguese" />
-              <meta itemProp="areaServed" content="Africa" />
-            </motion.div>
-
-            <motion.div className="info-card" variants={itemVariants} itemProp="contactPoint">
-              <div className="info-icon">
-                <FaEnvelope />
-              </div>
-              <h3 itemProp="contactType">General Inquiries</h3>
-              <p itemProp="description">
-                Contact our team for any other questions about our work,
-                initiatives, and impact across Africa.
-              </p>
-              <a href="mailto:info@inofoafrica.org" className="info-link" itemProp="email">
-                info@inofoafrica.org
-              </a>
-              <meta itemProp="availableLanguage" content="English, French, Portuguese, Swahili" />
-              <meta itemProp="areaServed" content="Africa" />
-            </motion.div>
-
-            <motion.div className="info-card region-card" variants={itemVariants}>
-              <div className="info-icon">
-                <FaGlobeAfrica />
-              </div>
-              <h3>Regional Presence</h3>
-              <p>INOFO Africa operates across all African regions:</p>
-              <ul className="region-list">
-                <li><strong>East Africa:</strong> Kenya (Secretariat)</li>
-                <li><strong>West Africa:</strong> Ghana</li>
-                <li><strong>Southern Africa:</strong> Zimbabwe</li>
-                <li><strong>Central Africa:</strong> Cameroon</li>
-              </ul>
-            </motion.div>
-          </motion.div>
-
-          <motion.div className="response-info" variants={itemVariants}>
-            <h3>Response Time Information</h3>
-            <ul className="response-list">
-              <li><strong>General Inquiries:</strong> 2-3 business days</li>
-              <li><strong>Partnership Inquiries:</strong> 1-2 business days</li>
-              <li><strong>Membership Applications:</strong> 3-5 business days for review</li>
-              <li><strong>Media Inquiries:</strong> 24-48 hours</li>
-            </ul>
-          </motion.div>
-        </motion.section>
-
-        {/* Donate Section — button disabled, PayPal logic removed */}
-        <motion.section
-          className="donate-section-enhanced"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <div className="donate-container">
-            <motion.div className="donate-content" variants={itemVariants}>
-              <div className="donate-header">
-                <h2>Support the Voice of African Organic Farmers</h2>
-                <p>
-                  Your donation fuels farmer-led solutions, sustainable agriculture,
-                  and food sovereignty across the continent.
-                </p>
-              </div>
-
-              <div className="impact-cards">
-                <div className="impact-card">
-                  <span className="impact-amount">$25</span>
-                  <span className="impact-text">Provides indigenous seeds for one farmer</span>
-                </div>
-                <div className="impact-card">
-                  <span className="impact-amount">$50</span>
-                  <span className="impact-text">Funds agroecology training workshop</span>
-                </div>
-                <div className="impact-card">
-                  <span className="impact-amount">$100</span>
-                  <span className="impact-text">Supports organic certification process</span>
-                </div>
-              </div>
-
-              <div className="M_donate-buttons">
-                <button
-                  className="M_btn-primary donate-btn donate-btn--disabled"
-                  disabled
-                  aria-disabled="true"
-                >
-                  <FaDonate className="M_btn-icon" />
-                  <span>Donations Coming Soon</span>
-                </button>
-                <p className="donate-note">
-                  <small>
-                    Online donations aren't open yet — check back soon, or reach out
-                    directly using the contact details above to support our work.
-                  </small>
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div className="donate-image" variants={itemVariants}>
-              <img
-                src={journeyImg}
-                alt="African organic farmers working together in a field harvesting crops"
-                className="content-image"
-                loading="lazy"
-              />
-            </motion.div>
-          </div>
-        </motion.section>
-
-        {/* Social Media Section */}
-        <motion.section
-          className="social-section"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          itemScope
-          itemType="https://schema.org/Organization"
-        >
-          <motion.div className="social-container" variants={itemVariants}>
-            <h2 itemProp="name">Follow Our Journey</h2>
-            <p itemProp="description">Stay connected with INOFO Africa across social media platforms</p>
-
-            <div className="social-grid" itemProp="sameAs">
-              {socialMediaLinks.map((social, index) => (
-                <motion.a
-                  key={index}
-                  href={social.url}
-                  className={`social-link ${social.className}`}
-                  variants={itemVariants}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  itemProp="url"
-                >
-                  {social.icon}
-                  <span>{social.name}</span>
-                </motion.a>
-              ))}
+              <p className="ia-gifts__note">Online donations are not open yet.</p>
             </div>
-          </motion.div>
-        </motion.section>
+          </div>
+        </section>
 
-        {/* Newsletter Signup */}
-        
-      </motion.main>
+        <section className="ia-section">
+          <div className="ia-wrap ia-split ia-split--text">
+            <div>
+              <h2>Find us</h2>
+              <p>
+                Our Secretariat is in Kenya. Post reaches us at 334-20116, Gilgil,
+                Kenya.
+              </p>
+              <p>
+                For a contact person in your country, see our{" "}
+                <Link to="/about#convenors">National Convenors</Link>.
+              </p>
+            </div>
+            <div>
+              <h2>Follow us</h2>
+              <ul className="ia-list">
+                {socials.map((s) => (
+                  <li key={s.name}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">
+                      {s.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
     </>
   );
 };

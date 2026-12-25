@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
-import Hero from '../components/Herosection';
-import Pillars from '../components/Pillars';
-import BlogGrid from '../components/BlogGrid';
-import WhoWeAre from '../components/WhoWeAre';
-import MembersTable from '../components/LogoCarousel';
-//import Newsletter from '../components/Newsletter';
+import HeroVoice from '../components/home/HeroVoice';
+import WhoWeAreIntro from '../components/home/WhoWeAreIntro';
+import MemberMap from '../components/home/MemberMap';
+import WhatWeDo from '../components/home/WhatWeDo';
+import JoinSteps from '../components/home/JoinSteps';
+import NewsStories from '../components/home/NewsStories';
+import PartnerContact from '../components/home/PartnerContact';
 import SEO from '../components/SEO';
 
 const Home = () => {
@@ -258,12 +259,15 @@ const Home = () => {
       </script>
 
       <div itemScope itemType="https://schema.org/WebPage">
-        <Hero />
-        <WhoWeAre />
-        <Pillars />
-        <BlogGrid />
-        <MembersTable />
-        
+        <main className="ia">
+          <HeroVoice />
+          <WhoWeAreIntro />
+          <WhatWeDo />
+          <MemberMap />
+          <JoinSteps />
+          <NewsStories />
+          <PartnerContact />
+        </main>
 
         <section className="about-section" style={{ display: 'none' }}>
           {/* Hidden structured data for search engines */}
