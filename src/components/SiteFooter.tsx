@@ -25,7 +25,7 @@ const SiteFooter = () => (
       </address>
     </div>
     <div className="ia-wrap ia-footer__base">
-      <span>&copy; {new Date().getFullYear()} INOFO Africa. All rights reserved.</span>
+      <span>&copy; {Math.max(2027, new Date().getFullYear())} INOFO Africa. All rights reserved.</span>
       <span>
         Translations are automatic, by{" "}
         <a href="https://gtranslate.com" target="_blank" rel="noopener noreferrer">GTranslate</a>
