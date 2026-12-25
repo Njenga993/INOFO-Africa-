@@ -1,91 +1,44 @@
 import { useMemo } from "react";
-import {
-  FaArrowRight,
-  FaLeaf,
-  FaUsers,
-  FaHandshake,
-  FaSeedling,
-  FaBook,
-  FaGlobeAfrica,
-  FaCheckCircle,
-  FaStar,
-  FaLightbulb,
-} from "react-icons/fa";
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
-import type { JSX } from "react";
-import "../styles/ServicesAfrica.css";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
+import PageIntro from "../components/shared/PageIntro";
+import heroImg from "../assets/pages/services.webp";
+import training from "../assets/pages/training-session.webp";
 
-import heroImg from "../assets/sunrise-harvest-a-glimpse-into-rural-life-4775877.jpg";
-import journeyImg from "../assets/train.webp";
-
-
-interface Service {
-  icon: JSX.Element;
-  title: string;
-  description: string;
-  features: string[];
-  url: string;
-}
-
-const services: Service[] = [
+const services = [
   {
-    icon: <FaHandshake size={28} />,
-    title: "Advocacy & Policy Engagement for African Organic Farmers",
-    description: "Championing organic agriculture policies at national & continental forums, advocating for farmer rights and sustainable farming legislation.",
-    features: ["Land rights advocacy for smallholder farmers", "Organic certification standards development", "Climate justice policy engagement", "Food sovereignty legislation support"],
-    url: "/services/advocacy",
+    title: "Advocacy and policy",
+    description: "We champion organic agriculture at national and continental forums, and stand up for farmer rights and sustainable farming laws.",
+    features: ["Land rights for smallholder farmers", "Organic certification standards", "Climate justice policy", "Food sovereignty legislation"],
   },
   {
-    icon: <FaLeaf size={28} />,
-    title: "Training & Capacity Building for Organic Agriculture",
-    description: "Farmer-led workshops, webinars, and mentorship programs focusing on sustainable farming techniques and organic certification.",
-    features: ["Agroecology training workshops", "Organic certification guidance", "Youth leadership in agriculture", "Women farmer empowerment programs"],
-    url: "/services/training",
+    title: "Training",
+    description: "Farmer-led workshops, webinars and mentorship on sustainable farming techniques and organic certification.",
+    features: ["Agroecology workshops", "Organic certification guidance", "Youth leadership in agriculture", "Programmes for women farmers"],
   },
   {
-    icon: <FaBook size={28} />,
-    title: "Knowledge Exchange & Resource Sharing",
-    description: "Open-source knowledge library and technical resources for African farmers to share indigenous practices and modern techniques.",
-    features: ["Technical manuals on organic farming", "Case studies from successful farms", "Indigenous farming practices database", "Climate adaptation resources"],
-    url: "/services/knowledge",
+    title: "Knowledge exchange",
+    description: "Open technical resources that help African farmers share indigenous practices and modern techniques.",
+    features: ["Technical manuals on organic farming", "Case studies from successful farms", "Indigenous farming practices", "Climate adaptation resources"],
   },
   {
-    icon: <FaGlobeAfrica size={28} />,
-    title: "Networking & Continental Farmer Forums",
-    description: "Connecting farmer organisations across borders to foster collaboration and share best practices.",
-    features: ["Continental organic farming forums", "Regional summit organization", "Cross-border farmer exchanges", "International partnership facilitation"],
-    url: "/services/networking",
+    title: "Farmer forums",
+    description: "Connecting farmer organisations across borders to work together and share what works.",
+    features: ["Continental organic farming forums", "Regional summits", "Cross-border farmer exchanges", "International partnerships"],
   },
   {
-    icon: <FaUsers size={28} />,
-    title: "Marketing & Market Access Support",
-    description: "Promoting agroecology producer groups in accessing regional and international markets with fair-value marketing strategies.",
-    features: ["Regional market access development", "Export opportunities creation", "Fair-trade certification support", "Digital marketing for farmers"],
-    url: "/services/marketing",
+    title: "Market access",
+    description: "Helping agroecology producer groups reach regional and international markets at fair value.",
+    features: ["Regional market access", "Export opportunities", "Fair-trade certification support", "Digital marketing for farmers"],
   },
   {
-    icon: <FaSeedling size={28} />,
-    title: "Mentorship & Peer Exchange Programs",
-    description: "Linking seasoned farmers with emerging groups through structured mentorship and peer learning initiatives.",
-    features: ["Technical mentoring by experienced farmers", "Leadership development programs", "Youth & women focused mentorship", "Peer-to-peer learning networks"],
-    url: "/services/mentorship",
+    title: "Mentorship",
+    description: "Linking seasoned farmers with emerging groups through structured mentorship and peer learning.",
+    features: ["Technical mentoring by experienced farmers", "Leadership development", "Mentorship for women and young people", "Peer-to-peer learning networks"],
   },
 ];
 
 const ServicesAfrica = () => {
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { y: 25, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: [0.6, -0.05, 0.01, 0.99] } },
-  };
-
   const servicesPageBreadcrumbs = useMemo(() => [
     { name: "Home", url: "https://www.inofoafrica.org/" },
     { name: "Services", url: "https://www.inofoafrica.org/services" },
@@ -169,210 +122,64 @@ const ServicesAfrica = () => {
         customSchema={servicesPageCustomSchema}
       />
 
-      <motion.main
-        className="services-africa"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-      >
-        {/* Hero — full-bleed */}
-        <motion.header
-          className="service_hero-header"
-          style={{ backgroundImage: `url(${heroImg})` }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          <div className="hero-overlay">
-            <motion.h1
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-            >
-              Our Services for African Organic Farmers
-            </motion.h1>
-            <motion.p
-              className="hero-subtitle"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.3 }}
-            >
-              Comprehensive support services for sustainable agriculture across the continent
-            </motion.p>
-          </div>
-        </motion.header>
+      <main className="ia">
+        <PageIntro
+          title="Six ways we work with farmers"
+          text="From policy forums to the field, each service tackles a specific challenge facing organic farmers across Africa."
+          photo={heroImg}
+          alt="Farmers listening to an explanation beside a freshly dug plot"
+        />
 
-        {/* Services Intro */}
-        <motion.section
-          className="section-block"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-        >
-          <motion.div className="section-header" variants={itemVariants}>
-            <h2>Comprehensive Guide for Organic Agriculture Development</h2>
-            <p className="section-subtitle">
-              We provide holistic support to organic farmers across Africa through six key service areas.
-              Each service addresses specific challenges while building a resilient, sustainable agricultural ecosystem.
-            </p>
-          </motion.div>
-        </motion.section>
-
-        {/* Services Grid — always expanded */}
-        <motion.section
-          className="services-showcase"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-        >
-          <div className="services-grid">
-            {services.map((service, idx) => (
-              <motion.div
-                key={idx}
-                className="service-card"
-                variants={itemVariants}
-              >
-                <div className="card-header">
-                  <div className="card-icon" aria-hidden="true">
-                    {service.icon}
-                  </div>
-                  <div className="card-number" aria-hidden="true">
-                    0{idx + 1}
-                  </div>
-                </div>
-
-                <div className="card-content">
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-
-                  <div className="card-features">
-                    <ul>
-                      {service.features.map((feature, featureIdx) => (
-                        <li key={featureIdx}>
-                          <FaCheckCircle className="feature-icon" aria-hidden="true" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Link to={service.url} className="card-link">
-                    Learn more
-                    <FaArrowRight className="link-arrow" aria-hidden="true" />
-                  </Link>
-                </div>
-              </motion.div>
+        <section className="ia-section">
+          <ul className="ia-wrap ia-services">
+            {services.map((s) => (
+              <li key={s.title}>
+                <h2>{s.title}</h2>
+                <p className="ia-lead">{s.description}</p>
+                <ul>
+                  {s.features.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+              </li>
             ))}
-          </div>
-        </motion.section>
+          </ul>
+        </section>
 
-        {/* Featured Service */}
-        <motion.section
-          className="section-block"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-        >
-          <div className="featured-content">
-            <motion.div className="featured-text" variants={itemVariants}>
-              <div className="featured-badge">
-                <FaStar className="badge-icon" aria-hidden="true" />
-                <span>Featured Service</span>
-              </div>
-              <h2>Customized Training Programs for African Farmers</h2>
+        <section className="ia-section ia-section--leaf">
+          <div className="ia-wrap ia-split">
+            <div>
+              <h2>Training shaped by your region</h2>
               <p>
-                Partnering with local agricultural hubs for in-person and virtual training tailored
-                to regional needs, focusing on sustainable practices and climate resilience.
+                We partner with local agricultural hubs to run training in person and
+                online, focused on sustainable practices and climate resilience.
               </p>
-              <div className="featured-highlights">
-                <div className="highlight-item">
-                  <FaLightbulb className="highlight-icon" aria-hidden="true" />
-                  <span>Hands-on practical learning</span>
-                </div>
-                <div className="highlight-item">
-                  <FaUsers className="highlight-icon" aria-hidden="true" />
-                  <span>Expert farmer mentorship</span>
-                </div>
-                <div className="highlight-item">
-                  <FaGlobeAfrica className="highlight-icon" aria-hidden="true" />
-                  <span>Regionally adapted curriculum</span>
-                </div>
-              </div>
-              <Link to="/services/training" className="btn-primary">
-                <span>Explore Training Programs</span>
-                <FaArrowRight className="btn-icon" aria-hidden="true" />
-              </Link>
-            </motion.div>
-            <motion.div className="featured-image" variants={itemVariants}>
-              <img
-                src={journeyImg}
-                alt="African farmers participating in training workshop for sustainable agriculture"
-                className="content-image"
-                loading="lazy"
-              />
-            </motion.div>
-          </div>
-        </motion.section>
-
-        {/* Impact Section */}
-        <motion.section
-          className="section-block"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-        >
-          <motion.div className="section-header" variants={itemVariants}>
-            <h2>Our Impact Across African Agriculture</h2>
-          </motion.div>
-
-          <div className="impact-grid">
-            {[
-              { icon: <FaUsers />, title: "Community Building", desc: "Connecting farmers and agricultural organizations across 20+ African countries through our continental network" },
-              { icon: <FaLeaf />, title: "Sustainable Practices", desc: "Promoting ecological farming methods and organic certification for long-term food security and environmental health" },
-              { icon: <FaGlobeAfrica />, title: "Policy Influence", desc: "Advocating for farmer-friendly policies and sustainable agriculture legislation at continental level forums" },
-            ].map((item, i) => (
-              <motion.div key={i} className="impact-card" variants={itemVariants}>
-                <div className="impact-icon" aria-hidden="true">{item.icon}</div>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.section>
-
-        {/* CTA Section */}
-        <motion.section
-          className="section-block"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-        >
-          <motion.div className="cta-card" variants={itemVariants}>
-            <div className="cta-card-content">
-              <h2>Ready to Transform African Agriculture?</h2>
               <p>
-                Join INOFO Africa as a partner, donor, or farmer representative to scale organic
-                agriculture and promote sustainable farming practices across the continent.
+                Sessions are practical and hands-on, led by experienced farmers, with a
+                curriculum adapted to each region.
               </p>
-              <div className="cta-buttons">
-                <Link to="/membership" className="btn-primary">
-                  <FaHandshake className="btn-icon" aria-hidden="true" />
-                  <span>Join Our Continental Network</span>
-                </Link>
-                <Link to="/contact" className="btn-outline">
-                  <span>Get In Touch About Services</span>
-                  <FaArrowRight className="btn-icon" aria-hidden="true" />
-                </Link>
-              </div>
+              <a href="mailto:info@inofoafrica.org?subject=Training%20enquiry" className="ia-btn ia-btn--dark">
+                Email us about training
+              </a>
             </div>
-          </motion.div>
-        </motion.section>
-      </motion.main>
+            <img src={training} width={1100} height={734} loading="lazy" alt="Participants working around a table during a training session" />
+          </div>
+        </section>
+
+        <section className="ia-section ia-closing">
+          <div className="ia-wrap">
+            <h2>Work with us as a member, partner or donor</h2>
+            <div className="ia-actions">
+              <Link to="/membership" className="ia-btn ia-btn--dark">
+                Apply for membership
+              </Link>
+              <Link to="/contact" className="ia-btn ia-btn--line">
+                Partner with us
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
     </>
   );
 };

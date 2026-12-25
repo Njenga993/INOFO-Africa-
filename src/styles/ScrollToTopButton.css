@@ -5,10 +5,10 @@
   width: 45px;
   height: 45px;
   border-radius: 50%;
-  background: #2e7d32; /* Jungle green */
+  background: #06503d;
   color: #fff;
   border: none;
-  outline: none;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -21,7 +21,7 @@
 }
 
 .scroll-to-top:hover {
-  background: #ffc107; /* lighter jungle green */
+  background: #14291f;
   transform: translateY(-3px);
 }
 .scroll-to-top:disabled {

@@ -1,8 +1,6 @@
 // src/App.tsx
-import { useState, useEffect } from 'react';
-import AfricaLoader from './components/AfricaLoader';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
+import SiteHeader from './components/SiteHeader';
+import SiteFooter from './components/SiteFooter';
 import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home';
 import About from './pages/About';
@@ -13,45 +11,24 @@ import ScrollToTopButton from './components/ScrollToTopButton';
 import ResourcesPage from './pages/ResourcesPage';
 /*import EventPopup from './components/Eventpopup';*/
 /*import Snowfall from 'react-snowfall';*/
+import './styles/redesign.css';
 
 function App() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Simulate loading (replace with your actual loading logic)
-    const timer = setTimeout(() => setLoading(false), 3000);
-    
-    // For real apps, use this instead:
-    // window.addEventListener('load', () => setLoading(false));
-    
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <>
-      {loading ? (
-        <AfricaLoader />
-      ) : (
-       <div className="App">
-          {/* Main Application Layout */}
-           {/*<EventPopup />*/}
-          <Navbar/>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/membership" element={<MembershipAfrica />} />
-            <Route path="/services" element={<ServicesAfrica />} />
-            <Route path="/resources" element={<ResourcesPage />} />
-            <Route path="/contact" element={<Contact />} />
-            
-
-            {/* Add more routes as needed */}
-          </Routes>
-          <ScrollToTopButton />
-          <Footer/>
-        </div>
-      )}
-    </>
+    <div className="App">
+      {/*<EventPopup />*/}
+      <SiteHeader />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/membership" element={<MembershipAfrica />} />
+        <Route path="/services" element={<ServicesAfrica />} />
+        <Route path="/resources" element={<ResourcesPage />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+      <ScrollToTopButton />
+      <SiteFooter />
+    </div>
   );
 }
 

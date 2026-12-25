@@ -1,22 +1,26 @@
-import React, { useMemo } from "react";
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
-import "../styles/MembershipAfrica.css";
-import MembersTable from "../components/LogoCarousel";
+import { useMemo } from "react";
 import SEO from "../components/SEO";
-import heroImg from "../assets/sunrise-harvest-a-glimpse-into-rural-life-4775877.jpg";
+import PageIntro from "../components/shared/PageIntro";
+import JoinSteps from "../components/home/JoinSteps";
+import MemberMap from "../components/home/MemberMap";
+import heroImg from "../assets/pages/membership.webp";
 
-const MembershipAfrica: React.FC = () => {
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
-  };
+const types = [
+  {
+    title: "Organisational partner",
+    who: "For legally registered, farmer-led organisations, cooperatives and associations practising organic agriculture.",
+    price: "USD 10, paid once",
+    benefits: ["Full voting rights in INOFO Africa governance", "Access to continental policy advocacy platforms", "Capacity-building training programmes", "Peer learning and farmer exchanges", "Market access and organic certification support", "Access to the technical resource library"],
+  },
+  {
+    title: "Affiliate partner",
+    who: "For researchers, businesses, NGOs and supporters contributing to organic farming in Africa.",
+    price: "Free",
+    benefits: ["Invitations to partner events and forums", "Quarterly newsletter and research reports", "Networking with farmer organisations", "Brand visibility on INOFO platforms", "Research collaboration opportunities", "Recognition as an organic agriculture supporter"],
+  },
+];
 
-  const itemVariants: Variants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.6, -0.05, 0.01, 0.99] } },
-  };
-
+const MembershipAfrica = () => {
   const membershipPageBreadcrumbs = useMemo(
     () => [
       { name: "Home", url: "https://www.inofoafrica.org/" },
@@ -30,17 +34,17 @@ const MembershipAfrica: React.FC = () => {
       {
         question: "Who is eligible to join INOFO Africa as a member?",
         answer:
-          "INOFO Africa membership is open to legally registered farmers' organizations, groups, or associations (OFOs) across Africa that practice or are transitioning to organic agriculture and agroecology. Individual farmers join through their local farmer organizations.",
+          "INOFO Africa membership is open to legally registered farmers' organisations, groups, or associations (OFOs) across Africa that practice or are transitioning to organic agriculture and agroecology. Individual farmers join through their local farmer organisations.",
       },
       {
         question: "What is the step-by-step process to become an INOFO Africa member?",
         answer:
-          "1) Verify eligibility as a registered farmer organization practicing organic agriculture. 2) Submit an Expression of Interest (EOI) form in English, French, or Portuguese. 3) Pay the one-time membership fee of USD 10 to your National Chapter. 4) Receive official membership certificate and network access.",
+          "1) Verify eligibility as a registered farmer organisation practicing organic agriculture. 2) Submit an Expression of Interest (EOI) form in English, French, or Portuguese. 3) Pay the one-time membership fee of USD 10 to your National Chapter. 4) Receive official membership certificate and network access.",
       },
       {
-        question: "What are the main differences between Organizational Partners and Affiliate Partners?",
+        question: "What are the main differences between Organisational Partners and Affiliate Partners?",
         answer:
-          "Organizational Partners are farmer-led organizations who receive full voting rights, policy advocacy access, and capacity-building opportunities. Affiliate Partners are researchers, businesses, NGOs, and supporters who gain access to events and networking but do not have voting rights.",
+          "Organisational Partners are farmer-led organisations who receive full voting rights, policy advocacy access, and capacity-building opportunities. Affiliate Partners are researchers, businesses, NGOs, and supporters who gain access to events and networking but do not have voting rights.",
       },
       {
         question: "How much does INOFO Africa membership cost and what does it include?",
@@ -48,9 +52,9 @@ const MembershipAfrica: React.FC = () => {
           "A one-time membership fee of USD 10 provides lifetime access to INOFO Africa's continental network, including a membership certificate, policy advocacy access, training programs, and networking events.",
       },
       {
-        question: "Can international organizations or businesses outside Africa join?",
+        question: "Can international organisations or businesses outside Africa join?",
         answer:
-          "Yes — international organizations, research institutions, and businesses supporting organic agriculture in Africa can join as Affiliate Partners.",
+          "Yes — international organisations, research institutions, and businesses supporting organic agriculture in Africa can join as Affiliate Partners.",
       },
       {
         question: "How long does the membership approval process take?",
@@ -125,47 +129,6 @@ const MembershipAfrica: React.FC = () => {
     []
   );
 
-  const EOI_LINKS = [
-    { label: "English EOI Form", flag: "🇬🇧", url: "https://ee.kobotoolbox.org/x/iVb7CbtM" },
-    { label: "Français Formulaire d'Intérêt", flag: "🇫🇷", url: "https://ee.kobotoolbox.org/x/9UG0Pyuh" },
-    { label: "Português Formulário de Interesse", flag: "🇵🇹", url: "https://ee.kobotoolbox.org/x/ShrPiKPH" },
-  ];
-
-  const MEMBERSHIP_TYPES = [
-    {
-      id: 1,
-      title: "Organizational Partners Membership",
-      description:
-        "Designed for farmer-led organizations, cooperatives, and associations directly involved in organic agriculture across Africa.",
-      benefits: [
-        "Full voting rights in INOFO Africa governance",
-        "Access to continental policy advocacy platforms",
-        "Capacity-building training programs",
-        "Peer learning and farmer exchange opportunities",
-        "Market access and organic certification support",
-        "Technical resource library access",
-      ],
-      price: "USD 10",
-      eligibility: "Legally registered farmer organizations practicing organic agriculture",
-    },
-    {
-      id: 2,
-      title: "Affiliate Partner Membership",
-      description:
-        "For researchers, businesses, NGOs, and supporters contributing to organic farming development in Africa.",
-      benefits: [
-        "Invitation to partner events and forums",
-        "Quarterly newsletter and research reports",
-        "Networking with farmer organizations",
-        "Brand visibility on INOFO platforms",
-        "Access to research collaboration opportunities",
-        "Recognition as organic agriculture supporter",
-      ],
-      price: "Complimentary",
-      eligibility: "Organizations supporting organic agriculture development",
-    },
-  ];
-
   return (
     <>
       <SEO
@@ -187,198 +150,74 @@ const MembershipAfrica: React.FC = () => {
         customSchema={membershipPageCustomSchema}
       />
 
-      <motion.main
-        className="membership-africa"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-      >
-        {/* Hero — full-bleed */}
-        <motion.header
-          className="member_hero-header"
-          style={{ backgroundImage: `url(${heroImg})` }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
+      <main className="ia">
+        <PageIntro
+          title="Join Africa’s organic farmer network"
+          text="Membership gives your organisation a vote, a voice in policy, and training and market support."
+          photo={heroImg}
+          alt="Farmers and visitors in discussion in the yard of a farmhouse"
         >
-          <div className="hero-overlay">
-            <motion.h1
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-            >
-              Join INOFO Africa's Continental Network
-            </motion.h1>
-            <motion.p
-              className="hero-subtitle"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.3 }}
-            >
-              Become part of Africa's leading organic farmer network with comprehensive membership benefits
-            </motion.p>
-          </div>
-        </motion.header>
+          <a href="#apply" className="ia-btn ia-btn--dark">
+            See how to apply
+          </a>
+        </PageIntro>
 
-        {/* Process Steps — vertical timeline */}
-        <motion.section
-          className="content-section"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-        >
-          <motion.div className="section-header" variants={itemVariants}>
-            <h2>Membership Process for African Farmer Organizations</h2>
-            <p className="section-subtitle">
-              Simple four-step process to join INOFO Africa's continental network of organic farming practitioners
-            </p>
-          </motion.div>
-
-          <div className="process-timeline">
-            <motion.div className="process-step" variants={itemVariants}>
-              <div className="step-marker">
-                <span className="step-number">1</span>
-                <div className="step-line"></div>
-              </div>
-              <div className="step-body">
-                <h3>Eligibility Verification</h3>
-                <p>
-                  Membership to INOFO Africa is through legally registered farmers' organizations,
-                  groups, or associations (OFOs) practicing organic agriculture or agroecology across Africa.
-                  Individual farmers join through their local organizations.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div className="process-step" variants={itemVariants}>
-              <div className="step-marker">
-                <span className="step-number">2</span>
-                <div className="step-line"></div>
-              </div>
-              <div className="step-body">
-                <h3>Expression of Interest Submission</h3>
-                <p>
-                  Interested OFOs submit an electronic Expression of Interest (EOI) form to the
-                  INOFO Africa Secretariat — available in English, French, and Portuguese.
-                </p>
-                <div className="eoi-links">
-                  {EOI_LINKS.map((form) => (
-                    <a
-                      key={form.url}
-                      href={form.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="eoi-btn"
-                    >
-                      <span aria-hidden="true">{form.flag}</span>
-                      <span>{form.label}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div className="process-step" variants={itemVariants}>
-              <div className="step-marker">
-                <span className="step-number">3</span>
-                <div className="step-line"></div>
-              </div>
-              <div className="step-body">
-                <h3>Membership Fee Payment</h3>
-                <p>
-                  A one-time affordable membership fee of USD 10 (or equivalent in local currency) is paid
-                  to the National Chapter to support coordination at national level and sustain network activities.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div className="process-step" variants={itemVariants}>
-              <div className="step-marker">
-                <span className="step-number">4</span>
-                <div className="step-line"></div>
-              </div>
-              <div className="step-body">
-                <h3>Certificate &amp; Network Access</h3>
-                <p>
-                  After payment confirmation, the Secretariat issues an official membership certificate.
-                  Members gain access to all network benefits, resources, and continental forums.
-                </p>
-              </div>
-            </motion.div>
-          </div>
-        </motion.section>
-
-        {/* Membership Types */}
-        <motion.section
-          className="content-section"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-        >
-          <motion.div className="section-header" variants={itemVariants}>
-            <h2>Choose Your Membership Path</h2>
-            <p className="section-subtitle">
-              Select the membership type that aligns with your organization's goals and contributions to organic agriculture
-            </p>
-          </motion.div>
-
-          <div className="types-grid">
-            {MEMBERSHIP_TYPES.map((card) => (
-              <motion.div key={card.id} className="type-card" variants={itemVariants}>
-                <h3>{card.title}</h3>
-                <p>{card.description}</p>
-
-                <div className="membership-meta">
-                  <div className="membership-price">
-                    <strong>Cost:</strong> {card.price}
-                  </div>
-                  <div className="membership-eligibility">
-                    <strong>Eligibility:</strong> {card.eligibility}
-                  </div>
-                </div>
-
-                <div className="benefits-block">
-                  <span className="benefits-label">Membership Benefits</span>
-                  <ul className="benefits-list">
-                    {card.benefits.map((benefit, i) => (
-                      <li key={i}>{benefit}</li>
+        <section className="ia-section">
+          <div className="ia-wrap">
+            <div className="ia-head">
+              <h2>Two ways to join</h2>
+            </div>
+            <div className="ia-types">
+              {types.map((t) => (
+                <article key={t.title}>
+                  <h3>{t.title}</h3>
+                  <p className="ia-types__price">{t.price}</p>
+                  <p>{t.who}</p>
+                  <ul>
+                    {t.benefits.map((b) => (
+                      <li key={b}>{b}</li>
                     ))}
                   </ul>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.section>
-
-        {/* CTA Section — card treatment */}
-        <motion.section
-          className="cta-section"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-        >
-          <motion.div className="cta-card" variants={itemVariants}>
-            <h2>Need Help With Membership?</h2>
-            <p>
-              Our dedicated Membership Coordination team is available to assist with application guidance,
-              bulk organization registrations, or custom partnership agreements for larger networks.
-            </p>
-            <div className="cta-buttons">
-              <a href="mailto:info@inofoafrica.org" className="btn-primary">
-                General Inquiries: info@inofoafrica.org
-              </a>
-              <a href="mailto:membership@inofoafrica.org" className="btn-secondary">
-                Membership Support: membership@inofoafrica.org
-              </a>
+                  {t.price === "Free" && (
+                    <a href="mailto:membership@inofoafrica.org?subject=Affiliate%20partner" className="ia-link">
+                      Email us to join as an affiliate
+                    </a>
+                  )}
+                </article>
+              ))}
             </div>
-          </motion.div>
-        </motion.section>
+          </div>
+        </section>
 
-        <MembersTable />
-      </motion.main>
+        <JoinSteps showCompareLink={false} />
+
+        <section className="ia-section">
+          <div className="ia-wrap ia-convenors">
+            <div className="ia-head">
+              <h2>Questions about joining</h2>
+              <p className="ia-lead">
+                Need help applying, or registering several organisations at once? Write
+                to{" "}
+                <a href="mailto:membership@inofoafrica.org">membership@inofoafrica.org</a>.
+              </p>
+            </div>
+            <div>
+              {membershipPageFaqs.map((f) => (
+                <details key={f.question}>
+                  <summary>
+                    <strong>{f.question}</strong>
+                  </summary>
+                  <p>{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div id="directory">
+          <MemberMap searchable />
+        </div>
+      </main>
     </>
   );
 };
